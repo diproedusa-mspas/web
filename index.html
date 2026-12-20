@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Institucional</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef2f7;
+    color: #263445;
+}
+
+/* ENCABEZADO */
+.header {
+    background: linear-gradient(120deg, #102e50, #1765a0);
+    color: white;
+    padding: 30px 40px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #d5e5f5;
+}
+
+/* CONTENEDOR */
+.container {
+    max-width: 1250px;
+    margin: 10px auto;
+    padding: 20px;
+}
+
+.section-title {
+    margin-bottom: 15px;
+}
+
+.section-title h2 {
+    font-size: 23px;
+    color: #183b5b;
+}
+
+.section-title p {
+    color: #738195;
+    margin-top: 8px;
+}
+
+/* MENU */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* TARJETAS */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 25px;
+    min-height: 210px;
+    text-decoration: none;
+    color: #263445;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 18px #172b4d10;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #172b4d20;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #758195;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.number {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    font-size: 30px;
+    font-weight: bold;
+    opacity: .10;
+}
+
+/* COLORES */
+.blue .icon { background: #e4efff; }
+.green .icon { background: #e1f6eb; }
+.orange .icon { background: #fff0dc; }
+.purple .icon { background: #f0e7ff; }
+.cyan .icon { background: #e0f5fa; }
+
+/* PIE */
+.footer {
+    text-align: center;
+    color: #8290a1;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+       <img src="img/titulo_diproedusa.png" alt="Descripción de la imagen" width=" " height="80">
+</header>
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>Menú Principal</h2>
+        <p>Seleccione el formulario al que desea ingresar.</p>
+    </div>
+
+    <section class="menu">
+
+        <a href="index_mspas.html" class="card blue">
+            <span class="number">01</span>
+            <div class="icon"><img src="icon/mspas.png" ></div>
+            <h3>Formulario MSPAS</h3>
+            <p>Profesional, t&eacutecnico y piloto institucional.</p>
+        </a>
+
+        <a href="index-ddriss.html" class="card blue">
+            <span class="number">02</span>
+            <div class="icon"><img src="icon/ddriss.png" ></div>
+           <h3>Formulario DDRISS</h3>
+            <p>Profesional, t&eacutecnico y piloto institucional.</p>
+        </a>
+
+        <a href="index-ddriss-t.html" class="card blue">
+            <span class="number">03</span>
+            <div class="icon"><img src="icon/ddriss-t.png" ></div>
+            <h3>Formulario DDRISS Transporte</h3>
+            <p>Profesional, t&eacutecnico y piloto institucional.</p>
+        </a>
+
+        <a href="index-coop.html" class="card blue">
+            <span class="number">04</span>
+            <div class="icon"><img src="icon/cooperar.png" ></div>
+             <h3>Formulario Cooperante</h3>
+            <p>Profesional, t&eacutecnico y piloto institucional.</p>
+        </a>
+
+        <a href="index-scivil.html" class="card blue">
+            <span class="number">05</span>
+            <div class="icon"><img src="icon/scivil.png" ></div>
+             <h3>Formulario Sociedad Civil</h3>
+            <p>Profesional, t&eacutecnico y piloto institucional.</p>
+        </a>
+
+    </section>
+
+</main>
+
+<!--<footer class="footer">
+    Sistema Institucional | Todos los derechos reservados
+</footer>-->
+
+</body>
+</html>
