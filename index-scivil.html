@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario DIPROEDUSA</title>
+  <style>
+   :root { --azul:#123b63; --azul2:#1e5b8f; --fondo:#f3f6fa; --borde:#d7e0e9; --verde:#dff1dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; background:var(--fondo); color:#243447; }
+    .contenedor { max-width:1050px; margin:32px auto; padding:0 16px; }
+    .encabezado { background:var(--azul); color:white; padding:24px; border-radius:12px 12px 0 0; }
+    .encabezado h1 { margin:0 0 7px; font-size:23px; }
+    .encabezado p { margin:0; opacity:.9; }
+    form { background:white; padding:24px; border-radius:0 0 12px 12px; box-shadow:0 5px 22px #1c355015; }
+    fieldset { border:1px solid var(--borde); border-radius:9px; padding:18px; margin:0 0 20px; }
+    legend { color:var(--azul); font-weight:bold; padding:0 8px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+    .campo { display:flex; flex-direction:column; gap:6px; }
+    .campo.ancho { grid-column:1/-1; }
+    label { font-size:13px; font-weight:600; }
+    input, select, textarea { width:100%; padding:11px; border:1px solid #cbd5df; border-radius:6px; font:inherit; background:#fff; }
+    input:focus, select:focus, textarea:focus { outline:2px solid #9cc6e8; border-color:var(--azul2); }
+    textarea { min-height:95px; resize:vertical; }
+    input[readonly] { background:#f0f4f7; font-weight:bold; }
+    .resultado { background:var(--verde)!important; }
+    .acciones { display:flex; gap:12px; flex-wrap:wrap; }
+    button { border:0; border-radius:7px; padding:13px 22px; font-weight:bold; cursor:pointer; }
+    .guardar { background:var(--azul); color:white; }
+    .limpiar { background:#e7edf3; color:#243447; }
+    button:disabled { opacity:.6; cursor:wait; }
+    #mensaje { margin-top:15px; font-weight:bold; }
+    .nota { color:#5d6b78; font-size:12px; margin-top:8px; }
+    @media(max-width:760px) { .grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:520px) { .grid { grid-template-columns:1fr; } form { padding:16px; } }
+  </style>
+</head>  
+<body>
+<div class="contenedor">
+  <header class="encabezado">
+   <img src="img/formulario_scivil.png" alt="Descripción de la imagen" width=" " height="80">
+  </header>
+
+  <form id="formulario">
+    <fieldset>
+      <legend>1. Información general</legend>
+      <div class="grid">
+	  <!--Catálogo de departamento--> 
+  <div class="campo">
+        <label for="grupo">Departamento:</label>
+        <select id="grupo" name="grupo"  required>
+          <option value="">-- Seleccione un Departamento --</option>
+		  <option value="Educacion01">EDUCACIÓN EN SALUD</option>
+          <option value="Psocial02">PARTICIPACIÓN SOCIAL EN SALUD</option>
+		  <option value="Inter03">INTERSECTORIAL EN SALUD</option>
+		  <option value="Vigi04">VIGILANCIA DE REGULACIONES SANITARIAS</option>
+		  <option value="Director00">DIRECCIÓN</option>
+        </select>
+      </div>
+    <!--Catálogo de profesionales y tecnicos--> 
+      <div class="campo">
+        <label for="atecnico">Seleccione nombre del Profesional o Técnico:</label>
+        <select id="atecnico" name="atecnico" disabled>
+          <option value="">-- Seleccione un Departamento --</option>
+        </select>
+      </div>
+	  
+	 <script>
+    // Opciones
+    const catalogo = {
+         //Personal de Educacion en Salud 
+      Educacion01: {
+        nombre: "grupo1",
+        animales: ["EDUVÍ ESCALANTE PÉREZ DE MORALES", 
+        "HELLEN CAROLINA MORALES HERNÁNDEZ", 
+        "JESSICA ZORAYDA VIVAR CRUZ",
+        "JORGE MARIO ACEVEDO ESCOBAR", 
+        "JOSÉ LUIS MONTENEGRO ALBIZURES",
+        "MARÍA ALEJANDRA MORALES TOBON",
+        "ROSALINA GÓMEZ BOC",
+        "VIANCA YESSENIA LEMUS MARROQUIN",
+        "YENIFER ADILIA GARCÍA CONTRERAS"
+        ]
+         },
+
+         //Personal de Participación en Salud 
+      Psocial02: {
+        nombre: "grupo2",
+        animales: ["JOSÉ ALEJANDRO GONZALEZ BARRENO", 
+        "JOSÉ DANIEL HERRERA ARANA ",
+        "JOSÉ ROLANDO VIVIDOR GARCÍA",
+        "LIGIA CAROLINA AQUINO DE ARANA",
+        "LUBIA INÉS CASTILLO BRAN",
+        "RAÚL OTONIEL GÓMEZ RODRÍGUEZ",
+        "ROSALINDA MORALES DE SICAL",
+      ]
+      },
+      //Personal de Intersectorial en Salud
+      Inter03: {
+        nombre: "grupo3",
+        animales: ["GLENDA TOMASA VELÁSQUEZ AXPUAC", 
+        "JUAN RAMÓN DONADO VIVAR ",
+        "MELISSA GABRIELA GUERRA CHAMALÉ",
+        "MIRIAM PIXTÚN MONROY",
+        "OLINDA SUSIBEL PASTOR CASTRO DE CHIVALÁN",
+        "ZORAIDA NOEMÍ CARRERA PINEDA DE LINARES"
+      ]
+       },
+       //Personal de Vigilancia y Regulaciones
+      Vigi04: {
+        nombre: "grupo4",
+        animales: ["ANA MARÍA LISBETH IGNACIO ACEYTUNO", 
+        "CARLOS GIOVANNI GÓMEZ MELGAREJO ",
+      	"CÉSAR HUMBERTO PÉREZ MARTÍNEZ",
+      	"DOLORES CATALINA SIEKAVIZZA ALVAREZ",
+        "EFRAIN DUARTE GUDIEL",
+      	"FRANCISCO JAVIER ORDOÑEZ GONZÁLEZ",
+        "GUSTAVO ADOLFO ORTIZ ZAGHI",
+        "HÉCTOR JUAN TIMOTEO RAMIREZ JACOME",
+        "LENIN EDUARDO FUENTES RAMOS",
+        "LESLIE ALEJANDRA GORDILLO PAREDES",
+        "MARTA LIDIA FIGUEROA MONTERROSO DE FUENTES",
+        "OTTO NERY CORONADO OROZCO",
+        "PAMELA ELIZABETH VIELMAN PAZ"
+      ]
+       },
+       //Personal de Despacho DIRECCION
+      Director00: {
+        nombre: "grupo5",
+        animales: ["CLAUDIA ELIZABETH BENAVENTE RAMIREZ", 
+        "EDGAR MANOLO VICENTE BATZ ",
+        "RIGOBERTO RIVERA VASQUEZ",
+        "ROSA MARÍA JUÁREZ ARISTONDO DE DELGADO",
+        "SAULO ALEXANDER ALBEÑO MONZÓN",
+        "SIBIA MARIVEL FIGUEROA RESEN"
+      ]
+      }
+    };
+
+    const selectorGrupo = document.getElementById("grupo");
+    const selectorAnimal = document.getElementById("atecnico");
+    const resultado = document.getElementById("clasificacion");
+    const ayuda = document.getElementById("ayuda");
+    const botonLimpiar = document.getElementById("limpiar");
+
+//<!--***********************************************************-->
+    // Filtra y carga el segundo listado según el grupo seleccionado.
+    // se toma un ejemplo de categoria de animales, pero es funcional
+    selectorGrupo.addEventListener("change", function () {
+      const grupoElegido = this.value;
+
+      selectorAnimal.innerHTML = "";
+
+      if (!grupoElegido || !catalogo[grupoElegido]) {
+        selectorAnimal.add(new Option("-- Seleccione un departamento --", ""));
+        selectorAnimal.disabled = true;
+        resultado.textContent = "Aún no ha seleccionado un nombre.";
+        ayuda.textContent = "El listado se actualizará automáticamente según el departamento elegido.";
+        return;
+      }
+
+      selectorAnimal.add(new Option("-- Seleccione un nombre --", ""));
+      catalogo[grupoElegido].animales.forEach(function (animal) {
+        selectorAnimal.add(new Option(animal, animal));
+      });
+
+      selectorAnimal.disabled = false;
+      resultado.textContent = "Grupo: " + catalogo[grupoElegido].nombre + ". Seleccione un nombre.";
+      ayuda.textContent = "Se muestran " + catalogo[grupoElegido].animales.length +
+        " opciones del grupo " + catalogo[grupoElegido].nombre + ".";
+    });
+
+    // Muestra la clasificación completa del animal elegido.
+    selectorAnimal.addEventListener("change", function () {
+      const grupoElegido = selectorGrupo.value;
+      const animalElegido = this.value;
+
+      if (!animalElegido || !grupoElegido) {
+        resultado.textContent = "Seleccione un nombre para ver su departamento.";
+        return;
+      }
+
+      resultado.textContent = animalElegido + " pertenece al departamento" +
+        catalogo[grupoElegido].nombre + ".";
+    });
+
+    // Restablece ambos listados.
+    botonLimpiar.addEventListener("click", function () {
+      selectorGrupo.value = "";
+      selectorAnimal.innerHTML = "";
+      selectorAnimal.add(new Option("-- Primero seleccione un departamento --", ""));
+      selectorAnimal.disabled = true;
+      resultado.textContent = "Aún no ha seleccionado un nombre.";
+      ayuda.textContent = "El listado se actualizará automáticamente según el departamento elegido.";
+    });
+
+  </script>
+
+<!--***********************************************************-->
+
+
+       <!--Catálogo de mes-->  
+		<div class="campo"><label for="mes">Mes *</label><select id="mes" name="mes" required>
+          <option value="">Seleccione ...</option>
+          <option>ENERO</option>
+          <option>FEBRERO</option>
+          <option>MARZO</option>
+          <option>ABRIL</option>
+          <option>MAYO</option>
+          <option>JUNIO</option>
+          <option>JULIO</option>
+          <option>AGOSTO</option>
+          <option>SEPTIEMBRE</option>
+          <option>OCTUBRE</option>
+          <option>NOVIEMBRE</option>
+          <option>DICIEMBRE</option>
+        </select></div>
+        <!--Catálogo de ddriss-->
+        <div class="campo ancho"><label for="ddriss">Dirección Departamental de Redes Integradas de Servicios de Salud (DDRISS) *</label><select id="ddriss" name="ddriss" required></div>
+          <option value="">Seleccione ...</option>
+          <option>ALTA VERAPAZ</option>
+          <option>BAJA VERAPAZ</option>
+          <option>CHIMALTENANGO</option>
+          <option>CHIQUIMULA</option>
+          <option>EL PROGRESO</option>
+          <option>ESCUINTLA</option>
+          <option>GUATEMALA CENTRAL </option>
+          <option>GUATEMALA NOR OCCIDENTE</option>
+          <option>GUATEMALA NOR ORIENTE</option>
+          <option>GUATEMALA SUR</option>
+          <option>HUEHUETENANGO</option>
+          <option>IXCÁN</option>
+          <option>IXIL</option>
+		      <option>IZABAL</option>
+          <option>JALAPA</option>
+          <option>JUTIAPA</option>
+          <option>PETÉN NORTE</option>
+          <option>PETÉN SUR OCCIDENTE</option>
+          <option>PETEN SUR ORIENTE</option>
+          <option>QUETZALTENANGO</option>
+          <option>QUICHÉ</option>
+          <option>RETALHULEU</option>
+          <option>SACATEPEQUEZ</option>
+          <option>SAN MARCOS</option>
+          <option>SANTA ROSA</option>
+          <option>SOLOLÁ</option>
+          <option>SUCHITEPÉQUEZ</option>
+          <option>TOTONICAPÁN</option>
+          <option>ZACAPA</option>		
+		</select></div>
+		 <!--sección nombramiento-->
+		    <div class="campo"><label for="nombramiento">No. de nombramiento</label><input id="nombramiento" name="nombramiento"></div>
+		    <div class="campo"><label for="tipocomision">Tipo de comisión</label>
+                  <select id="tipocomision" name="tipocomision">
+                  <option>-- Seleccione tipo de comision --</option>
+                  <option>INSTITUCIONAL</option>
+                  <option>OTROS</option></select></div>
+        <div class="campo"><label for="tipodescripcion">Nuevo nombre</label>
+                  <select id="tipodescripcion" name="tipodescripcion">
+                  <option>-- Seleccione tipo de comision --</option>
+                  <option>ASISTENCIA TÉCNICA</option>
+                  <option>TALLER (FORTALECIMIENTO DE CAPACIDADES)</option>
+                  <option>SEGUIMIENTO (MONITOREO)</option>
+                  <option>OTROS</option></select></div>
+        <div class="campo ancho"><label for="descripcion">Descripción o producto institucional *</label><textarea id="descripcion" name="descripcion" required></textarea></div>
+         <div class="campo"><label for="codigoDDRISS">Código de Comisión</label><input id="codigoDDRISS" name="codigoDDRISS" placeholder="Ej. AV-5000-lf"></div> 
+	  </div>
+	  <p class="nota">Elaborar código: Iniciales de la DDRISS + Rango (5000-5100) + iniciales nombre y apellido.</p>
+    </fieldset>
+		
+	<fieldset>
+      <legend>2. Información de comisión</legend>
+      <div class="grid">
+        
+        <div class="campo"><label for="tecnicos">No. de Profesionales / técnicos</label><input type="number" min="0" step="1" id="tecnicos" name="tecnicos" value="1"></div>
+		<div class="campo"><label for="viatico">Viático diario (Q)</label><input type="number" min="0" step="0.01" id="viatico" name="viatico" value="420" readonly ></div>
+		<div class="campo"><label for="dias">Días de comisión</label><input type="number" min="0" step="0.5" id="dias" name="dias" value="1" ></div>
+		<div class="campo"><label for="costoTecnico">Liquidación de viaticos individual(Q)</label><input id="costoTecnico" name="costoTecnico" readonly></div>
+		<div class="campo"><label for="costoTotal">Liquidación de viaticos Grupo(Q)</label><input id="costoTotal" name="costoTotal" readonly></div>
+	      </div>
+    </fieldset>
+	
+
+    <fieldset>
+      <legend>3. Financiamiento</legend>
+      <div class="grid">
+        <div class="campo"><label for="financiamiento">Total de financiamiento (Q)</label><input class="resultado" id="financiamiento" name="financiamiento" readonly></div>
+      </div>
+      <p class="nota">El total suma liquidación del técnico + liquidación del piloto + combustible.</p>
+    </fieldset>
+
+    <div class="acciones">
+      <button class="guardar" id="btnGuardar" type="submit">Guardar formulario</button>
+      <button class="limpiar" type="reset">Limpiar formulario</button>
+    </div>
+    <div id="mensaje" role="status" aria-live="polite"></div>
+  </form>
+</div>
+
+<script>
+  // Pegue aquí la URL de la aplicación web implementada desde Google Apps Script.
+  const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxwS4lRznLMOqjAtCcQSy4g7NdRghWoLcThpV4iRJrMSQNvJpJKxCWeiu0vYQKc41DR/exec";
+
+  const formulario = document.getElementById("formulario");
+  const idsCalculo = ["tecnicos","dias","costoTotal","viatico"];
+
+  function numero(id) { return Number(document.getElementById(id).value) || 0; }
+  function quetzales(valor) { return (Number.isFinite(valor) ? valor : 0).toFixed(2); }
+
+  function calcular() {
+    const liquidacionTecnico = (numero("dias")) * numero("viatico");
+	const liquidacionTotal = (numero("tecnicos") * numero("dias")) * numero("viatico");
+	
+    document.getElementById("costoTecnico").value = quetzales(liquidacionTecnico);
+	document.getElementById("costoTotal").value = quetzales(liquidacionTotal);
+    document.getElementById("financiamiento").value = quetzales(liquidacionTotal);
+  }
+
+  idsCalculo.forEach(id => document.getElementById(id).addEventListener("input", calcular));
+  formulario.addEventListener("reset", () => setTimeout(calcular, 0));
+  calcular();
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const mensaje = document.getElementById("mensaje");
+    const boton = document.getElementById("btnGuardar");
+
+    if (URL_APPS_SCRIPT === "https://script.google.com/macros/s/AKfycbw0hdZYKuk8L9gT6iwQ_qQdd-Nb_As25HVnJqXAeUF0oj3-tMR8oVc4JnX7uCQxTUeg/exec") {
+      mensaje.textContent = "Configure primero la URL de Apps Script en el código HTML.";
+      mensaje.style.color = "#b42318";
+      return;
+    }
+
+    const datos = Object.fromEntries(new FormData(formulario).entries());
+    datos.fechaRegistro = new Date().toISOString();
+
+    boton.disabled = true;
+    mensaje.textContent = "Guardando información...";
+    mensaje.style.color = "#334155";
+
+    try {
+      const respuesta = await fetch(URL_APPS_SCRIPT, {
+        method: "POST",
+        // text/plain evita el preflight CORS en este envío sencillo.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(datos)
+      });
+      const resultado = await respuesta.json();
+      if (!resultado.ok) throw new Error(resultado.error || "No fue posible guardar.");
+      mensaje.textContent = "¡Registro guardado correctamente en la base de datos!";
+      mensaje.style.color = "#16703c";
+      formulario.reset();
+    } catch (error) {
+      mensaje.textContent = "No se pudo confirmar el guardado. Verifique la implementación y vuelva a intentar. " + error.message;
+      mensaje.style.color = "#b42318";
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
